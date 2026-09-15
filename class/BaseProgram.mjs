@@ -215,6 +215,7 @@ export class BaseProgram extends Replicator {
 			rkey: recordKey,
 			record,
 			repo: this.atprotoAccountHandle,
+			validate: false, // we don't use time identifiers, intentionally.
 		})
 	}
 	/** Uploads a binary large object to the account's personal data server. */
