@@ -91,7 +91,7 @@ export class BaseProgram extends Replicator {
 			}
 
 			const relativeFilePath = path.relative(this.resolvedPath, document.filePath)
-			const recordKey = this.recordKeySlugify(relativeFilePath)
+			const recordKey = (await this.getDocumentOverrideRecordKey(document)) ?? this.recordKeySlugify(relativeFilePath)
 			const lastModifiedDate = new Date(document.fileStats.mtimeMs).toISOString()
 			const existingPersistenceState = this.statusPersistence.get(recordKey)
 			const description = await this.getDescription(document)
@@ -173,6 +173,16 @@ export class BaseProgram extends Replicator {
 		description = description.replaceAll("\\[\\[", "[[")
 		console.log(description)
 		return description
+	}
+	/**Gets the record key override from a document's frontmatter if available. Otherwise none.
+	 *
+	 * @param {Document} document
+	 * @returns {Promise<string | null>}
+	 */
+	async getDocumentOverrideRecordKey(document) {
+		const frontmatter = await document.frontmatter
+		const recordKey = frontmatter?.recordKey
+		return recordKey
 	}
 	/**@todo Yet to be documented.
 	 *
